@@ -17,6 +17,9 @@ from aiohttp.test_utils import TestClient, TestServer
 from relay.app import create_app
 from relay.senders import SendResult
 
+# In-process: the app on a loopback test server, the vendors faked at the sender seam.
+pytestmark = pytest.mark.quick
+
 SECRET_TOKEN = "device-token-8f3a-SECRET"
 
 

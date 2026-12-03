@@ -74,8 +74,12 @@ silent. `GET /healthz` reports which platforms the deployment can route to.
 ## Test
 
 ```bash
-pip install -e '.[dev]' && pytest
+pip install -e '.[dev]' && make quick
 ```
+
+Every test is quick or deep (`pytest.mark.quick` / `pytest.mark.deep`; collection refuses a
+test that says neither). `make quick` runs on every change, here and in CI; `make deep` runs the
+deep tests once before a change is called done, and at a release. Today every test is quick.
 
 ## License
 

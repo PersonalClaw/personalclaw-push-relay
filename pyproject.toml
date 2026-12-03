@@ -25,3 +25,11 @@ include = ["relay*"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+# Every test lives here, so tests/conftest.py's tier check sees every one.
+testpaths = ["tests"]
+# Every test is quick or deep (tests/conftest.py refuses one that says neither). `make quick`
+# runs the quick tests, every change, locally and in CI; `make deep` runs the deep ones.
+markers = [
+    "quick: hermetic and fast; runs on every change, locally and in CI",
+    "deep: slow, live or timing; runs once before a change is called done, and at a release",
+]
