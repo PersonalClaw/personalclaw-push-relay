@@ -28,8 +28,8 @@ jobs:
         run: |
           uv venv --python 3.12 .venv
           uv pip install --python "$PWD/.venv/bin/python" -e ".[dev]"
-      - name: Run the tests
-        run: .venv/bin/python -m pytest -q
+      - name: Run the quick tests (the deep ones run before done and at a release)
+        run: .venv/bin/python -m pytest -q -m quick
 
   dco:
     # Every commit in a PR carries a Signed-off-by trailer (`git commit -s`), same
